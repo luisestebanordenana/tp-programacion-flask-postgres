@@ -1,0 +1,10 @@
+# Dependencias del backend Flask de Cultura Gamer.
+# Instalar con: pip install -r requirements.txt (preferentemente dentro de un venv)
+
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1   # ORM (equivalente a JPA/Hibernate)
+Flask-Cors==4.0.1         # CORS para que el front (5173) hable con el back (8080)
+Flask-JWT-Extended==4.6.0 # generacion/validacion de JWT
+Flask-Bcrypt==1.0.1       # hashing de contraseñas con BCrypt
+psycopg2-binary==2.9.9    # driver de PostgreSQL
+python-dotenv==1.0.1      # carga variables de entorno desde .env
