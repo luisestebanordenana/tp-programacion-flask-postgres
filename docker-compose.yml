@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    container_name: cultura-gamer-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=cultura-gamer-db
+      - DB_PORT=5432
+      - DB_NAME=culturagamer
+      - DB_USER=culturagamer
+      - DB_PASSWORD=culturagamer
+    depends_on:
+      - cultura-gamer-db
+
+  cultura-gamer-db:
+    image: postgres:16
+    container_name: cultura-gamer-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=culturagamer
+      - POSTGRES_PASSWORD=culturagamer
+      - POSTGRES_DB=culturagamer
+    volumes:
+      - ./db-data:/var/lib/postgresql/data
