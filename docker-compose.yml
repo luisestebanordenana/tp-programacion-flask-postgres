@@ -13,7 +13,6 @@ services:
       - DB_PASSWORD=culturagamer
     depends_on:
       - cultura-gamer-db
-
   cultura-gamer-db:
     image: postgres:16
     container_name: cultura-gamer-db
@@ -24,8 +23,7 @@ services:
       - POSTGRES_DB=culturagamer
     volumes:
       - ./db-data:/var/lib/postgresql/data
-
-frontend:
+  frontend:
     build: ./frontend
     container_name: cultura-gamer-frontend
     restart: unless-stopped
