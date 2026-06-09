@@ -24,3 +24,12 @@ services:
       - POSTGRES_DB=culturagamer
     volumes:
       - ./db-data:/var/lib/postgresql/data
+
+frontend:
+    build: ./frontend
+    container_name: cultura-gamer-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
